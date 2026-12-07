@@ -1265,3 +1265,37 @@ html.theme-light {
   /* phones show one pair before the button, so booking stays close */
   .gallery-pairs.is-collapsed > figure:nth-child(n+2) { display: none; }
 }
+
+/* =====================================================================
+   Added 2026-12-07 — Instagram links (@glydemdetailing)
+   ===================================================================== */
+/* Header icon: same quiet treatment as the phone link beside it */
+.social-link {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 40px; min-height: 40px; border-radius: var(--radius-sm);
+  color: var(--text-secondary); transition: color var(--t-base);
+}
+.social-link:hover { color: var(--cyan); }
+
+/* Instagram row in the phone menu only; desktop has the header icon */
+.main-nav .nav-social { display: none; }
+@media (max-width: 1000px) {
+  .site-header.nav-open .main-nav .nav-social {
+    display: inline-flex; align-items: center; gap: 10px;
+    margin-top: var(--space-1, 4px); border-top: 1px solid var(--border); padding-top: 16px;
+  }
+  .site-header.nav-open .main-nav .nav-social::after { display: none; }
+  .site-header.nav-open .main-nav .nav-social svg { color: var(--cyan); }
+}
+
+/* Smallest phones: the header row is already full, so the icon lives in the menu */
+@media (max-width: 480px) {
+  .social-link { display: none; }
+}
+
+/* Footer link with a small icon, matching the other contact links */
+.footer-contact .footer-social { display: inline-flex; align-items: center; gap: 8px; }
+.footer-contact .footer-social svg { color: var(--cyan); flex-shrink: 0; }
+@media (max-width: 767px) {
+  .footer-contact .footer-social { display: flex; }
+}
