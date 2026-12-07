@@ -1272,7 +1272,7 @@ html.theme-light {
 /* Header icon: same quiet treatment as the phone link beside it */
 .social-link {
   display: inline-flex; align-items: center; justify-content: center;
-  min-width: 40px; min-height: 40px; border-radius: var(--radius-sm);
+  min-width: 44px; min-height: 44px; border-radius: var(--radius-sm);
   color: var(--text-secondary); transition: color var(--t-base);
 }
 .social-link:hover { color: var(--cyan); }
@@ -1285,11 +1285,11 @@ html.theme-light {
     margin-top: var(--space-1, 4px); border-top: 1px solid var(--border); padding-top: 16px;
   }
   .site-header.nav-open .main-nav .nav-social::after { display: none; }
-  .site-header.nav-open .main-nav .nav-social svg { color: var(--cyan); }
+  .site-header.nav-open .main-nav .nav-social svg { color: var(--cyan); pointer-events: none; }
 }
 
-/* Smallest phones: the header row is already full, so the icon lives in the menu */
-@media (max-width: 480px) {
+/* Phones: the header row is already full, so the icon lives in the menu */
+@media (max-width: 600px) {
   .social-link { display: none; }
 }
 
